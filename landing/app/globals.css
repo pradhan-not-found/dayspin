@@ -107,8 +107,8 @@ h1 { font-size: clamp(34px, 6svh, 56px); line-height: 1; font-weight: 600; lette
   position: relative; overflow: hidden; padding: calc(14 * var(--u)); border-radius: calc(18 * var(--u)); background: var(--white);
   box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 calc(10 * var(--u)) calc(22 * var(--u)) calc(-10 * var(--u)) rgba(0, 0, 0, 0.18);
 }
-.s-bloom { position: absolute; right: calc(-34 * var(--u)); bottom: calc(-38 * var(--u)); width: calc(100 * var(--u)); height: calc(100 * var(--u)); }
-.s-title { position: relative; font-size: calc(22 * var(--u)); font-weight: 600; letter-spacing: -0.045em; line-height: 1.02; margin: calc(6 * var(--u)) calc(70 * var(--u)) calc(10 * var(--u)) 0; }
+.s-bloom { position: absolute; top: calc(14 * var(--u)); right: calc(14 * var(--u)); width: calc(34 * var(--u)); height: calc(34 * var(--u)); }
+.s-title { position: relative; font-size: calc(22 * var(--u)); font-weight: 600; letter-spacing: -0.045em; line-height: 1.02; margin: calc(6 * var(--u)) calc(44 * var(--u)) calc(10 * var(--u)) 0; }
 .s-meta { position: relative; display: flex; align-items: center; gap: calc(6 * var(--u)); font-size: calc(10 * var(--u)); color: var(--muted); }
 .s-tag { padding: calc(3 * var(--u)) calc(8 * var(--u)); border-radius: 99px; font-weight: 600; color: var(--ink); background: rgba(11, 11, 15, 0.06); }
 

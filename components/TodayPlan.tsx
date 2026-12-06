@@ -49,8 +49,8 @@ export function TodayPlan({ day, tasks }: { day: DayRecord; tasks: Task[] }) {
 
       <Animated.View entering={FadeInDown.duration(500)} style={[softShadow, { borderRadius: 32 }]}>
         <View style={s.result}>
-          {/* The aura bloom, cropped into the corner; text keeps clear of it */}
-          <Bloom size={170} style={s.bloom} />
+          {/* The aura bloom as a small badge; the title keeps clear of it */}
+          <Bloom size={44} style={s.bloom} />
           <Eyebrow>Today's main task</Eyebrow>
           <Gap h={18} />
           <Text style={[s.title, mainDone && { opacity: 0.55, textDecorationLine: 'line-through' }]}>{main.title}</Text>
@@ -139,9 +139,9 @@ const s = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.hairline,
   },
-  bloom: { position: 'absolute', right: -44, bottom: -44, opacity: 0.95 },
+  bloom: { position: 'absolute', top: 22, right: 22 },
   resultMeta: { fontFamily: fonts.sansMedium, fontSize: 13, color: colors.secondary },
-  title: { fontFamily: fonts.display, fontSize: 40, lineHeight: 42, color: colors.ink, letterSpacing: -2, paddingRight: 88 },
+  title: { fontFamily: fonts.display, fontSize: 40, lineHeight: 42, color: colors.ink, letterSpacing: -2, paddingRight: 52 },
   whyTitle: { fontFamily: fonts.sansSemi, fontSize: 18, letterSpacing: -0.4, color: colors.ink, marginBottom: 8 },
   reason: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 12 },
   reasonLine: { borderTopWidth: 1, borderTopColor: colors.hairline },
