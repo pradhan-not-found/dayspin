@@ -1,13 +1,14 @@
 import { router } from 'expo-router';
-import { Check, CircleCheck, MoonStar, Play, Sparkles } from 'lucide-react-native';
+import { Check, CircleCheck, MoonStar, Play } from 'lucide-react-native';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { formatMinutes, minutesNow } from '@/lib/date';
 import type { DayRecord, Task } from '@/lib/types';
 import { useStore } from '@/store/useStore';
 import { categories, colors, fonts, radius, softShadow } from '@/theme';
+import { Bloom } from './Aura';
 import { Timeline } from './Timeline';
-import { Button, CategoryTag, Gap, SectionLabel, T } from './ui';
+import { Button, Card, CategoryTag, Eyebrow, Gap, SectionLabel, T } from './ui';
 
 const outcomeCopy = {
   done: { title: 'Done. Day well spent.', color: colors.success },
@@ -46,30 +47,31 @@ export function TodayPlan({ day, tasks }: { day: DayRecord; tasks: Task[] }) {
         </Pressable>
       ) : null}
 
-      <Animated.View entering={FadeInDown.duration(500)} style={[s.result, softShadow]}>
-        <T v="label">Today's main task</T>
-        <Gap h={8} />
-        <Text style={[s.title, mainDone && { color: colors.secondary }]}>{main.title}</Text>
-        <Gap h={14} />
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-          <CategoryTag category={main.category} />
-          <T v="label">{formatMinutes(day.plan.find((p) => p.kind === 'main')?.minutes ?? 60)} block</T>
+      <Animated.View entering={FadeInDown.duration(500)} style={[softShadow, { borderRadius: 32 }]}>
+        <View style={s.result}>
+          {/* The aura bloom, cropped into the corner; text keeps clear of it */}
+          <Bloom size={170} style={s.bloom} />
+          <Eyebrow>Today's main task</Eyebrow>
+          <Gap h={18} />
+          <Text style={[s.title, mainDone && { opacity: 0.55, textDecorationLine: 'line-through' }]}>{main.title}</Text>
+          <Gap h={18} />
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+            <CategoryTag category={main.category} />
+            <Text style={s.resultMeta}>{formatMinutes(day.plan.find((p) => p.kind === 'main')?.minutes ?? 60)} block</Text>
+          </View>
         </View>
       </Animated.View>
 
       <Gap h={16} />
-      <View style={s.why}>
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 12 }}>
-          <Sparkles size={18} color={colors.accent} strokeWidth={1.75} />
-          <Text style={s.whyTitle}>Why this?</Text>
-        </View>
-        {day.reasons.map((r) => (
-          <View key={r} style={s.reason}>
-            <View style={[s.reasonDot, { backgroundColor: cat.color }]} />
-            <T style={{ flex: 1 }}>{r}</T>
+      <Card tone="soft">
+        <Text style={s.whyTitle}>Why this?</Text>
+        {day.reasons.map((r, i) => (
+          <View key={r} style={[s.reason, i > 0 && s.reasonLine]}>
+            <View style={s.reasonDot} />
+            <Text style={s.reasonText}>{r}</Text>
           </View>
         ))}
-      </View>
+      </Card>
 
       {!day.outcome ? (
         <>
@@ -127,14 +129,25 @@ const s = StyleSheet.create({
     marginBottom: 16,
   },
   bannerText: { fontFamily: fonts.sansMedium, fontSize: 15, color: colors.ink, flex: 1 },
-  result: { backgroundColor: colors.white, borderRadius: radius.card, padding: 24, paddingTop: 28, overflow: 'visible' },
-  stripe: { position: 'absolute', top: 0, left: 24, width: 40, height: 4, borderBottomLeftRadius: 2, borderBottomRightRadius: 2 },
-  title: { fontFamily: fonts.display, fontSize: 40, lineHeight: 44, color: colors.ink, letterSpacing: -1.4 },
-  why: { backgroundColor: colors.surface, borderRadius: radius.card, padding: 20 },
-  whyTitle: { fontFamily: fonts.sansSemi, fontSize: 17, color: colors.ink },
-  reason: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 5 },
-  reasonDot: { width: 6, height: 6, borderRadius: 3 },
-  side: { flex: 1, backgroundColor: colors.surface, borderRadius: radius.card, padding: 16, gap: 2 },
+  result: {
+    padding: 24,
+    paddingTop: 22,
+    paddingBottom: 26,
+    borderRadius: 32,
+    overflow: 'hidden',
+    backgroundColor: colors.white,
+    borderWidth: 1,
+    borderColor: colors.hairline,
+  },
+  bloom: { position: 'absolute', right: -44, bottom: -44, opacity: 0.95 },
+  resultMeta: { fontFamily: fonts.sansMedium, fontSize: 13, color: colors.secondary },
+  title: { fontFamily: fonts.display, fontSize: 40, lineHeight: 42, color: colors.ink, letterSpacing: -2, paddingRight: 88 },
+  whyTitle: { fontFamily: fonts.sansSemi, fontSize: 18, letterSpacing: -0.4, color: colors.ink, marginBottom: 8 },
+  reason: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 12 },
+  reasonLine: { borderTopWidth: 1, borderTopColor: colors.hairline },
+  reasonDot: { width: 4, height: 4, borderRadius: 2, backgroundColor: colors.ink },
+  reasonText: { flex: 1, fontFamily: fonts.sans, fontSize: 16, lineHeight: 22, color: colors.ink },
+  side: { flex: 1, backgroundColor: '#FAFAFB', borderWidth: 1, borderColor: colors.hairline, borderRadius: 24, padding: 16, gap: 2 },
   sideTitle: { fontFamily: fonts.sansSemi, fontSize: 16, lineHeight: 22, color: colors.ink },
   check: { width: 22, height: 22, borderRadius: 11, borderWidth: 1.5, borderColor: colors.hairline, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.white },
 });

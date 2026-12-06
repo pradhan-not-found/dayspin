@@ -1,3 +1,4 @@
+import { AuraBar } from '@/components/Aura';
 import { router } from 'expo-router';
 import { Flame, LogOut, Repeat, Sun, Trophy } from 'lucide-react-native';
 import { StyleSheet, Switch, Text, TextInput, View } from 'react-native';
@@ -35,12 +36,12 @@ export default function Progress() {
       <Gap h={24} />
 
       <View style={{ flexDirection: 'row', gap: 12 }}>
-        <Card style={{ flex: 1 }}>
+        <Card tone="soft" style={{ flex: 1 }}>
           <Flame size={20} color={colors.ink} strokeWidth={1.75} />
           <Text style={s.big}>{currentStreak(days)}</Text>
           <T v="label">Current streak</T>
         </Card>
-        <Card style={{ flex: 1 }}>
+        <Card tone="soft" style={{ flex: 1 }}>
           <Trophy size={20} color={colors.ink} strokeWidth={1.75} />
           <Text style={s.big}>{bestStreak(days)}</Text>
           <T v="label">Best streak</T>
@@ -76,7 +77,9 @@ export default function Progress() {
               <T v="label">{Math.round(r.rate * 100)}% · {r.total} {r.total === 1 ? 'day' : 'days'}</T>
             </View>
             <View style={s.track}>
-              <View style={[s.fill, { width: `${Math.max(4, r.rate * 100)}%`, backgroundColor: categories[r.category].color }]} />
+              <View style={[s.fill, { width: `${Math.max(4, r.rate * 100)}%`, overflow: 'hidden' }]}>
+                <AuraBar width="100%" height={10} />
+              </View>
             </View>
           </View>
         ))
@@ -156,8 +159,8 @@ export default function Progress() {
 }
 
 const s = StyleSheet.create({
-  big: { fontFamily: fonts.display, fontSize: 48, lineHeight: 52, letterSpacing: -2, color: colors.ink, marginTop: 8 },
-  week: { flexDirection: 'row', justifyContent: 'space-between', backgroundColor: colors.surface, borderRadius: radius.card, padding: 20 },
+  big: { fontFamily: fonts.display, fontSize: 64, lineHeight: 66, letterSpacing: -3.5, color: colors.ink, marginTop: 14 },
+  week: { flexDirection: 'row', justifyContent: 'space-between', backgroundColor: '#FAFAFB', borderWidth: 1, borderColor: colors.hairline, borderRadius: 24, padding: 20 },
   dot: { width: 28, height: 28, borderRadius: 14 },
   pending: { backgroundColor: colors.white, borderWidth: 2, borderColor: colors.accent },
   legend: { flexDirection: 'row', gap: 16, marginTop: 12, flexWrap: 'wrap' },

@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import { useWindowDimensions, View } from 'react-native';
 import { StepBar } from '@/components/StepBar';
-import { Button, Gap, Headline, Screen, T } from '@/components/ui';
+import { Button, Eyebrow, Gap, Headline, Panel, Screen, T } from '@/components/ui';
 import { useAuth } from '@/store/useAuth';
 import { Wheel, type WheelSegment } from '@/components/Wheel';
 
@@ -38,9 +38,13 @@ export default function Welcome() {
       }
     >
       <StepBar step={1} total={4} />
-      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-        <Wheel segments={DEMO} size={Math.min(width * 0.72, height * 0.38, 360)} still hubLabel="" />
-      </View>
+      <Gap h={20} />
+      <Panel style={{ flex: 1, alignItems: 'center', justifyContent: 'center', minHeight: 240 }} glow={{ x: 0.5, y: 0.4 }}>
+        <Wheel segments={DEMO} size={Math.min(width - 96, height * 0.34, 340)} still hubLabel="" />
+      </Panel>
+      <Gap h={28} />
+      <Eyebrow>The daily decision app</Eyebrow>
+      <Gap h={16} />
       <Headline size="displayXL">{'Stop deciding.\nStart *doing*.'}</Headline>
       <Gap h={12} />
       <T v="body" style={{ color: '#6B6B76' }}>

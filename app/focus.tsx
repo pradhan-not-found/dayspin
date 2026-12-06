@@ -53,7 +53,7 @@ export default function Focus() {
         <Text style={s.task} numberOfLines={2}>{task.title}</Text>
         <View style={{ width: ring, height: ring, alignItems: 'center', justifyContent: 'center', marginTop: 32 }}>
           <View style={StyleSheet.absoluteFill}>
-            <ProgressRing size={ring} progress={elapsed / total} color={color} stroke={3} />
+            <ProgressRing size={ring} progress={elapsed / total} color="aura" stroke={3} />
           </View>
           <Text style={[s.clock, { fontSize: h ? 64 : 84 }]} accessibilityRole="timer">{clock}</Text>
           <T v="label">{running ? 'In focus' : left === 0 ? 'Time is up' : 'Paused'}</T>

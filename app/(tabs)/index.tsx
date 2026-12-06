@@ -3,7 +3,7 @@ import { Flame, ListPlus } from 'lucide-react-native';
 import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { TodayPlan } from '@/components/TodayPlan';
-import { Button, Card, ChipRow, Gap, Headline, Screen, SectionLabel, T } from '@/components/ui';
+import { Button, Card, ChipRow, Eyebrow, Facts, Gap, Headline, Screen, SectionLabel, T } from '@/components/ui';
 import { greeting, longDate } from '@/lib/date';
 import { currentStreak } from '@/lib/stats';
 import type { CheckInEnergy, FreeTime, Mood } from '@/lib/types';
@@ -44,7 +44,7 @@ export default function Home() {
   return (
     <Screen tabs>
       <View style={s.top}>
-        <T v="label">{longDate()}</T>
+        <Eyebrow>{longDate()}</Eyebrow>
         {streak > 0 ? (
           <View style={s.streak}>
             <Flame size={16} color={colors.ink} strokeWidth={1.75} />
@@ -52,7 +52,7 @@ export default function Home() {
           </View>
         ) : null}
       </View>
-      <Gap h={8} />
+      <Gap h={20} />
       <Headline>{`${greeting()}${name ? `, *${name}*` : ''}`}</Headline>
       <Gap h={28} />
 
@@ -61,7 +61,7 @@ export default function Home() {
       ) : (
         <>
           {openTasks.length === 0 ? (
-            <Card style={{ gap: 12, marginBottom: 28 }}>
+            <Card tone="soft" style={{ gap: 12, marginBottom: 28 }}>
               <T v="headline">Add a few tasks first</T>
               <T style={{ color: colors.secondary }}>The wheel picks from your list. Two or three is enough to start.</T>
               <Button title="Add tasks" icon={ListPlus} variant="secondary" onPress={() => router.navigate('/tasks')} />
@@ -86,10 +86,12 @@ export default function Home() {
               router.push('/spin');
             }}
           />
-          <Gap h={12} />
-          <T v="label" style={{ textAlign: 'center' }}>
-            {ready ? 'The pick is scored, not random. You will see why.' : 'Answer three quick questions to spin.'}
-          </T>
+          <Gap h={16} />
+          {ready ? (
+            <Facts center items={['Scored, never random', 'Reasons included', 'One re-spin a day']} />
+          ) : (
+            <T v="label" style={{ textAlign: 'center' }}>Answer three quick questions to spin.</T>
+          )}
         </>
       )}
     </Screen>

@@ -38,9 +38,9 @@ export const fonts = {
 } as const;
 
 export const type = {
-  displayXL: { fontFamily: fonts.display, fontSize: 40, lineHeight: 44, color: colors.ink, letterSpacing: -1.4 },
-  display: { fontFamily: fonts.display, fontSize: 32, lineHeight: 36, color: colors.ink, letterSpacing: -1 },
-  headline: { fontFamily: fonts.sansSemi, fontSize: 20, lineHeight: 26, color: colors.ink },
+  displayXL: { fontFamily: fonts.display, fontSize: 44, lineHeight: 44, color: colors.ink, letterSpacing: -2.2 },
+  display: { fontFamily: fonts.display, fontSize: 34, lineHeight: 36, color: colors.ink, letterSpacing: -1.6 },
+  headline: { fontFamily: fonts.sansSemi, fontSize: 20, lineHeight: 26, color: colors.ink, letterSpacing: -0.4 },
   body: { fontFamily: fonts.sans, fontSize: 16, lineHeight: 24, color: colors.ink },
   bodyMedium: { fontFamily: fonts.sansMedium, fontSize: 16, lineHeight: 24, color: colors.ink },
   label: { fontFamily: fonts.sansMedium, fontSize: 13, lineHeight: 18, color: colors.secondary },

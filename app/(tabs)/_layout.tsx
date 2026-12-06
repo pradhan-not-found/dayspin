@@ -1,7 +1,7 @@
 import { BlurView } from 'expo-blur';
 import { Tabs } from 'expo-router';
-import { ChartColumn, ListTodo, Sun } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
+import { ProgressIcon, TasksIcon, TodayIcon } from '@/components/TabIcons';
 import { colors, fonts } from '@/theme';
 
 /** Frosted glass tab bar floating over the content. */
@@ -35,15 +35,15 @@ export default function TabsLayout() {
     >
       <Tabs.Screen
         name="index"
-        options={{ title: 'Today', tabBarIcon: ({ color }) => <Sun size={22} color={color} strokeWidth={1.75} /> }}
+        options={{ title: 'Today', tabBarIcon: ({ focused }) => <TodayIcon focused={focused} /> }}
       />
       <Tabs.Screen
         name="tasks"
-        options={{ title: 'Tasks', tabBarIcon: ({ color }) => <ListTodo size={22} color={color} strokeWidth={1.75} /> }}
+        options={{ title: 'Tasks', tabBarIcon: ({ focused }) => <TasksIcon focused={focused} /> }}
       />
       <Tabs.Screen
         name="progress"
-        options={{ title: 'Progress', tabBarIcon: ({ color }) => <ChartColumn size={22} color={color} strokeWidth={1.75} /> }}
+        options={{ title: 'Progress', tabBarIcon: ({ focused }) => <ProgressIcon focused={focused} /> }}
       />
     </Tabs>
   );

@@ -1,7 +1,8 @@
 import { useEffect } from 'react';
 import Animated, { Easing, useAnimatedProps, useSharedValue, withTiming } from 'react-native-reanimated';
-import Svg, { Circle } from 'react-native-svg';
+import Svg, { Circle, Defs } from 'react-native-svg';
 import { colors } from '@/theme';
+import { AuraStops, useGradientId } from './Aura';
 
 const ACircle = Animated.createAnimatedComponent(Circle);
 
@@ -11,6 +12,7 @@ export function ProgressRing({ size, progress, color, stroke = 4 }: {
   color: string;
   stroke?: number;
 }) {
+  const id = useGradientId('ring');
   const r = (size - stroke) / 2;
   const len = 2 * Math.PI * r;
   const p = useSharedValue(progress);
@@ -20,12 +22,15 @@ export function ProgressRing({ size, progress, color, stroke = 4 }: {
   const props = useAnimatedProps(() => ({ strokeDashoffset: len * (1 - Math.min(1, Math.max(0, p.value))) }));
   return (
     <Svg width={size} height={size}>
+      <Defs>
+        <AuraStops id={id} />
+      </Defs>
       <Circle cx={size / 2} cy={size / 2} r={r} stroke={colors.hairline} strokeWidth={stroke} fill="none" />
       <ACircle
         cx={size / 2}
         cy={size / 2}
         r={r}
-        stroke={color}
+        stroke={color === 'aura' ? `url(#${id})` : color}
         strokeWidth={stroke}
         fill="none"
         strokeLinecap="round"
