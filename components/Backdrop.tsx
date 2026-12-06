@@ -2,8 +2,8 @@ import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import Svg, { Circle, Defs, RadialGradient, Stop } from 'react-native-svg';
 
 /**
- * Soft light behind the glass surfaces: three blurred color fields at the top of the
- * screen (accent blue, violet, mint) fading into the white canvas. Purely decorative.
+ * Soft light behind the glass surfaces: three soft grey fields at the top of the
+ * screen fading into the white canvas (black and white only). Purely decorative.
  */
 export function Backdrop() {
   const { width, height: winH } = useWindowDimensions();
@@ -15,16 +15,16 @@ export function Backdrop() {
       <Svg width={width} height={height}>
         <Defs>
           <RadialGradient id="g1" cx="0.5" cy="0.5" r="0.5">
-            <Stop offset="0" stopColor="#2B4BFF" stopOpacity="0.16" />
-            <Stop offset="1" stopColor="#2B4BFF" stopOpacity="0" />
+            <Stop offset="0" stopColor="#0B0B0F" stopOpacity="0.07" />
+            <Stop offset="1" stopColor="#0B0B0F" stopOpacity="0" />
           </RadialGradient>
           <RadialGradient id="g2" cx="0.5" cy="0.5" r="0.5">
-            <Stop offset="0" stopColor="#8A3FFC" stopOpacity="0.11" />
-            <Stop offset="1" stopColor="#8A3FFC" stopOpacity="0" />
+            <Stop offset="0" stopColor="#0B0B0F" stopOpacity="0.05" />
+            <Stop offset="1" stopColor="#0B0B0F" stopOpacity="0" />
           </RadialGradient>
           <RadialGradient id="g3" cx="0.5" cy="0.5" r="0.5">
-            <Stop offset="0" stopColor="#93D9B8" stopOpacity="0.18" />
-            <Stop offset="1" stopColor="#93D9B8" stopOpacity="0" />
+            <Stop offset="0" stopColor="#0B0B0F" stopOpacity="0.035" />
+            <Stop offset="1" stopColor="#0B0B0F" stopOpacity="0" />
           </RadialGradient>
         </Defs>
         <Circle cx={width * 0.05} cy={-r * 0.15} r={r} fill="url(#g1)" />

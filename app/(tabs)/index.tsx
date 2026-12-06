@@ -47,7 +47,7 @@ export default function Home() {
         <T v="label">{longDate()}</T>
         {streak > 0 ? (
           <View style={s.streak}>
-            <Flame size={16} color={colors.missed} strokeWidth={1.75} />
+            <Flame size={16} color={colors.ink} strokeWidth={1.75} />
             <Text style={s.streakText}>{streak}-day streak</Text>
           </View>
         ) : null}

@@ -109,6 +109,6 @@ const s = StyleSheet.create({
     paddingHorizontal: 18,
     height: 56,
   },
-  bell: { width: 72, height: 72, borderRadius: 36, backgroundColor: '#EEF1FF', alignItems: 'center', justifyContent: 'center' },
+  bell: { width: 72, height: 72, borderRadius: 36, backgroundColor: colors.surface, alignItems: 'center', justifyContent: 'center' },
   bullet: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 10 },
 });

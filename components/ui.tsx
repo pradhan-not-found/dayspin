@@ -167,7 +167,7 @@ export function Button({ title, onPress, variant = 'primary', icon: Icon, disabl
     >
       {variant === 'primary' ? (
         <LinearGradient
-          colors={['#5A73FF', '#2B4BFF', '#1C34E0']}
+          colors={['#3A3A3F', '#151517', '#000000']}
           locations={[0, 0.55, 1]}
           start={{ x: 0, y: 0 }}
           end={{ x: 0.4, y: 1 }}
@@ -175,7 +175,12 @@ export function Button({ title, onPress, variant = 'primary', icon: Icon, disabl
         />
       ) : null}
       {variant === 'primary' ? <View style={s.btnShine} pointerEvents="none" /> : null}
-      {Icon ? <Icon size={20} color={fg} strokeWidth={1.75} /> : null}
+      {/* Wrapped so it stacks above the absolutely positioned gradient on web */}
+      {Icon ? (
+        <View>
+          <Icon size={20} color={fg} strokeWidth={1.75} />
+        </View>
+      ) : null}
       <Text style={[s.btnText, { color: fg }]}>{title}</Text>
     </APressable>
   );
@@ -275,14 +280,14 @@ const s = StyleSheet.create({
     backgroundColor: 'rgba(255,255,255,0.5)',
     borderWidth: 1,
     borderColor: 'rgba(255,255,255,0.95)',
-    shadowColor: '#1B2A80',
+    shadowColor: '#000000',
     shadowOpacity: 0.07,
     shadowRadius: 18,
     shadowOffset: { width: 0, height: 8 },
   },
   primaryShadow: {
-    shadowColor: '#2B4BFF',
-    shadowOpacity: 0.32,
+    shadowColor: '#000000',
+    shadowOpacity: 0.22,
     shadowRadius: 16,
     shadowOffset: { width: 0, height: 8 },
     elevation: 6,
@@ -293,7 +298,7 @@ const s = StyleSheet.create({
     left: 12,
     right: 12,
     height: 1,
-    backgroundColor: 'rgba(255,255,255,0.45)',
+    backgroundColor: 'rgba(255,255,255,0.22)',
   },
   btn: {
     height: 56,

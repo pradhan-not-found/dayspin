@@ -204,9 +204,9 @@ const s = StyleSheet.create({
     borderColor: 'rgba(11,11,15,0.08)',
   },
   fieldFocus: { borderColor: colors.accent, shadowColor: colors.accent, shadowOpacity: 0.15, shadowRadius: 8, shadowOffset: { width: 0, height: 0 } },
-  fieldError: { borderColor: colors.missed },
+  fieldError: { borderColor: colors.ink, borderWidth: 1.5 },
   input: { flex: 1, fontFamily: fonts.sansMedium, fontSize: 16, color: colors.ink, height: '100%', outlineStyle: 'none' } as any,
-  error: { fontFamily: fonts.sansMedium, fontSize: 13, color: colors.missed, marginTop: 6 },
-  formError: { backgroundColor: 'rgba(255,77,46,0.08)', borderRadius: 12, padding: 12 },
-  formErrorText: { fontFamily: fonts.sansMedium, fontSize: 14, color: '#C2341B' },
+  error: { fontFamily: fonts.sansMedium, fontSize: 13, color: colors.ink, marginTop: 6 },
+  formError: { backgroundColor: 'rgba(11,11,15,0.05)', borderRadius: 12, padding: 12, borderLeftWidth: 3, borderLeftColor: colors.ink },
+  formErrorText: { fontFamily: fonts.sansMedium, fontSize: 14, color: colors.ink },
 });

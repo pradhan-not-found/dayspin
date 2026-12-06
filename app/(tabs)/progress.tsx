@@ -36,12 +36,12 @@ export default function Progress() {
 
       <View style={{ flexDirection: 'row', gap: 12 }}>
         <Card style={{ flex: 1 }}>
-          <Flame size={20} color={colors.missed} strokeWidth={1.75} />
+          <Flame size={20} color={colors.ink} strokeWidth={1.75} />
           <Text style={s.big}>{currentStreak(days)}</Text>
           <T v="label">Current streak</T>
         </Card>
         <Card style={{ flex: 1 }}>
-          <Trophy size={20} color={colors.warning} strokeWidth={1.75} />
+          <Trophy size={20} color={colors.ink} strokeWidth={1.75} />
           <Text style={s.big}>{bestStreak(days)}</Text>
           <T v="label">Best streak</T>
         </Card>

@@ -47,7 +47,6 @@ export function TodayPlan({ day, tasks }: { day: DayRecord; tasks: Task[] }) {
       ) : null}
 
       <Animated.View entering={FadeInDown.duration(500)} style={[s.result, softShadow]}>
-        <View style={[s.stripe, { backgroundColor: cat.color }]} />
         <T v="label">Today's main task</T>
         <Gap h={8} />
         <Text style={[s.title, mainDone && { color: colors.secondary }]}>{main.title}</Text>

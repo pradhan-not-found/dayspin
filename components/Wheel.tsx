@@ -218,11 +218,11 @@ export function Wheel({ segments, size, onLand, onHubPress, hubLabel = 'SPIN', s
               <Stop offset="1" stopColor="#FFFFFF" stopOpacity="0.14" />
             </LinearGradient>
             <LinearGradient id="gold" x1="0.2" y1="0" x2="0.8" y2="1">
-              <Stop offset="0" stopColor="#F6E3A1" />
-              <Stop offset="0.3" stopColor="#C99A3A" />
-              <Stop offset="0.6" stopColor="#8E6A22" />
-              <Stop offset="0.85" stopColor="#E2C06A" />
-              <Stop offset="1" stopColor="#A57C2C" />
+              <Stop offset="0" stopColor="#FFFFFF" />
+              <Stop offset="0.3" stopColor="#BDBDC2" />
+              <Stop offset="0.6" stopColor="#6A6A70" />
+              <Stop offset="0.85" stopColor="#E4E4E8" />
+              <Stop offset="1" stopColor="#8C8C92" />
             </LinearGradient>
           </Defs>
           <Circle cx={C} cy={C} r={RIM_OUT + 4} fill="url(#rimBody)" />
@@ -387,7 +387,7 @@ export function Wheel({ segments, size, onLand, onHubPress, hubLabel = 'SPIN', s
             <Circle cx={129} cy={129} r={112} fill="url(#bezel)" />
             <Circle cx={129} cy={129} r={101} fill="#0A0A0B" />
             <Circle cx={129} cy={129} r={98} fill="url(#cap)" />
-            <Circle cx={129} cy={129} r={84} fill="none" stroke="#D7B45A" strokeOpacity={0.55} strokeWidth={1.5} />
+            <Circle cx={129} cy={129} r={84} fill="none" stroke="#FFFFFF" strokeOpacity={0.35} strokeWidth={1.5} />
             <Ellipse cx={129} cy={78} rx={66} ry={34} fill="url(#capSpec)" />
           </Svg>
           <Text style={[styles.hubText, { fontSize: Math.max(12, 42 * k) }]}>{hubLabel}</Text>
@@ -412,10 +412,10 @@ export function Wheel({ segments, size, onLand, onHubPress, hubLabel = 'SPIN', s
         <Svg width={pointerW} height={pointerH} viewBox="0 0 70 112" style={{ overflow: 'visible' }}>
           <Defs>
             <LinearGradient id="pearl" x1="0" y1="0" x2="1" y2="0">
-              <Stop offset="0" stopColor="#D9D6CD" />
+              <Stop offset="0" stopColor="#D6D6D8" />
               <Stop offset="0.22" stopColor="#FFFFFF" />
-              <Stop offset="0.55" stopColor="#F1EFE8" />
-              <Stop offset="1" stopColor="#ADA99E" />
+              <Stop offset="0.55" stopColor="#F0F0F1" />
+              <Stop offset="1" stopColor="#A6A6AA" />
             </LinearGradient>
             <LinearGradient id="pearlShade" x1="0" y1="0" x2="0" y2="1">
               <Stop offset="0" stopColor="#000" stopOpacity="0" />
@@ -433,7 +433,7 @@ export function Wheel({ segments, size, onLand, onHubPress, hubLabel = 'SPIN', s
           <Path d={TEAR} fill="#000" opacity={0.28} transform="translate(4 7)" />
           <Path d={TEAR} fill="url(#pearl)" />
           <Path d={TEAR} fill="url(#pearlShade)" />
-          <Path d={TEAR} fill="none" stroke="#8F8B80" strokeWidth={0.9} />
+          <Path d={TEAR} fill="none" stroke="#8A8A8F" strokeWidth={0.9} />
           {/* specular streak down the left flank */}
           <Path d="M14 30 C14 52 22 70 31 92" stroke="#FFFFFF" strokeOpacity={0.85} strokeWidth={2.2} strokeLinecap="round" fill="none" />
           {/* pivot: chrome collar + steel ball */}
@@ -457,5 +457,5 @@ const GRAIN: [number, number, number, number][] = [
 
 const styles = StyleSheet.create({
   hub: { position: 'absolute', alignItems: 'center', justifyContent: 'center' },
-  hubText: { fontFamily: fonts.sansBold, color: '#F4F0E2', letterSpacing: 1.2 },
+  hubText: { fontFamily: fonts.sansBold, color: '#F5F5F5', letterSpacing: 1.2 },
 });

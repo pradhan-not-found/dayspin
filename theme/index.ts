@@ -6,20 +6,22 @@ export const colors = {
   ink: '#0B0B0F',
   secondary: '#6B6B76',
   hairline: '#ECECF0',
-  accent: '#2B4BFF',
-  success: '#00C26E',
-  warning: '#FFB800',
-  missed: '#FF4D2E',
-  none: '#D9D9DF',
+  // Strictly black and white. Outcomes are told apart by tone, not hue.
+  accent: '#0B0B0F',
+  success: '#0B0B0F',
+  warning: '#8A8A93',
+  missed: '#C4C4CB',
+  none: '#ECECF0',
   white: '#FFFFFF',
 } as const;
 
 export const categories: Record<Category, { label: string; short: string; color: string; onColor: string }> = {
-  study: { label: 'Study / Learning', short: 'Study', color: '#2B4BFF', onColor: '#FFFFFF' },
-  work: { label: 'Work / Career', short: 'Work', color: '#FF4D2E', onColor: '#FFFFFF' },
-  health: { label: 'Health / Fitness', short: 'Health', color: '#00C26E', onColor: '#06210F' },
-  creative: { label: 'Creative / Side project', short: 'Creative', color: '#8A3FFC', onColor: '#FFFFFF' },
-  home: { label: 'Home / Life admin', short: 'Home', color: '#FFB800', onColor: '#2A1C00' },
+  // Monochrome: five steps from ink to light grey.
+  study: { label: 'Study / Learning', short: 'Study', color: '#0B0B0F', onColor: '#FFFFFF' },
+  work: { label: 'Work / Career', short: 'Work', color: '#3A3A40', onColor: '#FFFFFF' },
+  health: { label: 'Health / Fitness', short: 'Health', color: '#6B6B76', onColor: '#FFFFFF' },
+  creative: { label: 'Creative / Side project', short: 'Creative', color: '#A3A3AD', onColor: '#0B0B0F' },
+  home: { label: 'Home / Life admin', short: 'Home', color: '#DCDCE1', onColor: '#0B0B0F' },
 };
 
 export const categoryOrder: Category[] = ['study', 'work', 'health', 'creative', 'home'];
@@ -50,23 +52,23 @@ export const radius = { card: 20, button: 16, pill: 999 };
 
 /** The single soft shadow allowed in the system (wheel + result card). */
 export const softShadow = {
-  shadowColor: '#0B0B0F',
-  shadowOpacity: 0.12,
+  shadowColor: '#000000',
+  shadowOpacity: 0.14,
   shadowRadius: 28,
   shadowOffset: { width: 0, height: 14 },
   elevation: 10,
 };
 
-/** Studio1 Raffle Picker print palette, used on the wheel face. */
+/** Monochrome print palette for the wheel face: alternating ink and paper tones. */
 export const wheelPalette = [
-  { bg: '#F6A5C8', fg: '#1A1A1A' }, // blush
-  { bg: '#93D9B8', fg: '#10301F' }, // mint
-  { bg: '#FF5A1F', fg: '#1A0D06' }, // tangerine
-  { bg: '#FFB61C', fg: '#2A1C00' }, // marigold
-  { bg: '#6C4FA3', fg: '#F4F0E2' }, // violet
-  { bg: '#E9E4CF', fg: '#1A1A1A' }, // bone
-  { bg: '#1F7A3E', fg: '#F4F0E2' }, // emerald
-  { bg: '#161616', fg: '#F4F0E2' }, // ink
+  { bg: '#121214', fg: '#F5F5F5' }, // ink
+  { bg: '#F4F4F2', fg: '#121214' }, // paper
+  { bg: '#3A3A3E', fg: '#F5F5F5' }, // graphite
+  { bg: '#D8D8DA', fg: '#121214' }, // silver
+  { bg: '#232326', fg: '#F5F5F5' }, // charcoal
+  { bg: '#E9E9E7', fg: '#121214' }, // bone
+  { bg: '#55555A', fg: '#F5F5F5' }, // slate
+  { bg: '#C2C2C6', fg: '#121214' }, // pewter
 ];
 
 /** Assigns swatches so no two neighbouring segments match (including wrap-around). */

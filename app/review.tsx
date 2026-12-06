@@ -57,7 +57,7 @@ export default function Review() {
       <Screen scroll={false} edges={['top', 'bottom']} footer={<Button title="Done" onPress={() => router.back()} />}>
         <Animated.View entering={FadeInDown.duration(500)} style={{ flex: 1, justifyContent: 'center', alignItems: 'center', gap: 16 }}>
           <View style={s.flame}>
-            <Flame size={36} color={streak ? colors.missed : colors.secondary} strokeWidth={1.75} />
+            <Flame size={36} color={streak ? colors.ink : colors.secondary} strokeWidth={1.75} />
           </View>
           <Text style={s.streak}>{streak}</Text>
           <T v="label">{streak === 1 ? 'day streak' : 'day streak'}</T>
