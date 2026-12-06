@@ -1,4 +1,6 @@
+import { BlurView } from 'expo-blur';
 import * as Haptics from 'expo-haptics';
+import { LinearGradient } from 'expo-linear-gradient';
 import type { LucideIcon } from 'lucide-react-native';
 import { type ReactNode } from 'react';
 import {
@@ -6,6 +8,7 @@ import {
   ScrollView,
   StyleSheet,
   Text,
+  useWindowDimensions,
   View,
   type PressableProps,
   type StyleProp,
@@ -16,6 +19,12 @@ import Animated, { useAnimatedStyle, useSharedValue, withSpring } from 'react-na
 import { SafeAreaView, type Edge } from 'react-native-safe-area-context';
 import type { Category } from '@/lib/types';
 import { categories, colors, fonts, PAD, radius, type } from '@/theme';
+import { Backdrop } from './Backdrop';
+
+/** Content never stretches wider than this on tablets and desktop web. */
+export const MAX_W = 620;
+/** Space reserved under scroll content for the floating glass tab bar. */
+export const TAB_SPACE = 104;
 
 /* ---------- Text ---------- */
 
@@ -36,8 +45,15 @@ export function Headline({ children, size = 'display', style, center }: {
   center?: boolean;
 }) {
   const parts = children.split(/(\*[^*]+\*)/g).filter(Boolean);
+  const { width } = useWindowDimensions();
+  // Scale display type down on small phones so lines never collide or clip.
+  const k = width < 360 ? 0.84 : width < 390 ? 0.93 : 1;
+  const base = type[size];
   return (
-    <Text style={[type[size], center && { textAlign: 'center' }, style]} accessibilityRole="header">
+    <Text
+      style={[base, { fontSize: base.fontSize * k, lineHeight: base.lineHeight * k }, center && { textAlign: 'center' }, style]}
+      accessibilityRole="header"
+    >
       {parts.map((p, i) =>
         p.startsWith('*') ? (
           <Text key={i} style={{ fontFamily: fonts.displayItalic }}>
@@ -53,33 +69,59 @@ export function Headline({ children, size = 'display', style, center }: {
 
 /* ---------- Layout ---------- */
 
-export function Screen({ children, scroll = true, edges = ['top'], footer, contentStyle }: {
+export function Screen({ children, scroll = true, edges = ['top'], footer, contentStyle, tabs, glow = true }: {
   children: ReactNode;
   scroll?: boolean;
   edges?: Edge[];
   footer?: ReactNode;
   contentStyle?: StyleProp<ViewStyle>;
+  /** Screen sits above the floating tab bar. */
+  tabs?: boolean;
+  glow?: boolean;
 }) {
+  const inner = [s.content, tabs && { paddingBottom: TAB_SPACE }, contentStyle];
   return (
     <SafeAreaView style={s.screen} edges={edges}>
+      {glow ? <Backdrop /> : null}
       {scroll ? (
         <ScrollView
-          contentContainerStyle={[s.content, contentStyle]}
+          contentContainerStyle={s.scroll}
           showsVerticalScrollIndicator={false}
           keyboardShouldPersistTaps="handled"
         >
-          {children}
+          <View style={inner}>{children}</View>
         </ScrollView>
       ) : (
-        <View style={[s.content, { flex: 1 }, contentStyle]}>{children}</View>
+        <View style={[inner, { flex: 1 }]}>{children}</View>
       )}
-      {footer ? <View style={s.footer}>{footer}</View> : null}
+      {footer ? (
+        <View style={s.footerWrap}>
+          <View style={s.footer}>{footer}</View>
+        </View>
+      ) : null}
     </SafeAreaView>
   );
 }
 
-export function Card({ children, style }: { children: ReactNode; style?: StyleProp<ViewStyle> }) {
-  return <View style={[s.card, style]}>{children}</View>;
+/** Frosted glass surface: blur + translucent white + a fine light edge. */
+export function Card({ children, style, tone = 'glass' }: {
+  children: ReactNode;
+  style?: StyleProp<ViewStyle>;
+  tone?: 'glass' | 'solid';
+}) {
+  if (tone === 'solid') return <View style={[s.card, s.solid, style]}>{children}</View>;
+  return (
+    <View style={[s.card, s.glass, style]}>
+      <BlurView intensity={40} tint="light" style={StyleSheet.absoluteFill} />
+      <LinearGradient
+        colors={['rgba(255,255,255,0.75)', 'rgba(255,255,255,0.45)']}
+        start={{ x: 0, y: 0 }}
+        end={{ x: 1, y: 1 }}
+        style={StyleSheet.absoluteFill}
+      />
+      {children}
+    </View>
+  );
 }
 
 export function Gap({ h = 16 }: { h?: number }) {
@@ -121,8 +163,18 @@ export function Button({ title, onPress, variant = 'primary', icon: Icon, disabl
       }}
       onPressIn={sc.onPressIn}
       onPressOut={sc.onPressOut}
-      style={[s.btn, s[variant], disabled && { opacity: 0.4 }, sc.style, style]}
+      style={[s.btn, s[variant], variant === 'primary' && s.primaryShadow, disabled && { opacity: 0.4 }, sc.style, style]}
     >
+      {variant === 'primary' ? (
+        <LinearGradient
+          colors={['#5A73FF', '#2B4BFF', '#1C34E0']}
+          locations={[0, 0.55, 1]}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 0.4, y: 1 }}
+          style={[StyleSheet.absoluteFill, { borderRadius: radius.button }]}
+        />
+      ) : null}
+      {variant === 'primary' ? <View style={s.btnShine} pointerEvents="none" /> : null}
       {Icon ? <Icon size={20} color={fg} strokeWidth={1.75} /> : null}
       <Text style={[s.btnText, { color: fg }]}>{title}</Text>
     </APressable>
@@ -213,9 +265,36 @@ export function SectionLabel({ children, style }: { children: ReactNode; style?:
 
 const s = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.bg },
-  content: { paddingHorizontal: PAD, paddingTop: 16, paddingBottom: 40 },
-  footer: { paddingHorizontal: PAD, paddingTop: 12, paddingBottom: 16, backgroundColor: colors.bg },
-  card: { backgroundColor: colors.surface, borderRadius: radius.card, padding: 20 },
+  scroll: { flexGrow: 1 },
+  content: { paddingHorizontal: PAD, paddingTop: 16, paddingBottom: 40, width: '100%', maxWidth: MAX_W, alignSelf: 'center' },
+  footerWrap: { borderTopWidth: 1, borderTopColor: 'rgba(11,11,15,0.04)', backgroundColor: 'rgba(255,255,255,0.92)' },
+  footer: { paddingHorizontal: PAD, paddingTop: 12, paddingBottom: 16, width: '100%', maxWidth: MAX_W, alignSelf: 'center' },
+  card: { borderRadius: radius.card, padding: 20, overflow: 'hidden' },
+  solid: { backgroundColor: colors.surface },
+  glass: {
+    backgroundColor: 'rgba(255,255,255,0.5)',
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.95)',
+    shadowColor: '#1B2A80',
+    shadowOpacity: 0.07,
+    shadowRadius: 18,
+    shadowOffset: { width: 0, height: 8 },
+  },
+  primaryShadow: {
+    shadowColor: '#2B4BFF',
+    shadowOpacity: 0.32,
+    shadowRadius: 16,
+    shadowOffset: { width: 0, height: 8 },
+    elevation: 6,
+  },
+  btnShine: {
+    position: 'absolute',
+    top: 0,
+    left: 12,
+    right: 12,
+    height: 1,
+    backgroundColor: 'rgba(255,255,255,0.45)',
+  },
   btn: {
     height: 56,
     borderRadius: radius.button,
@@ -225,8 +304,8 @@ const s = StyleSheet.create({
     gap: 10,
     paddingHorizontal: 20,
   },
-  primary: { backgroundColor: colors.accent },
-  secondary: { backgroundColor: colors.white, borderWidth: 1, borderColor: colors.hairline },
+  primary: { backgroundColor: colors.accent, overflow: 'visible' },
+  secondary: { backgroundColor: 'rgba(255,255,255,0.8)', borderWidth: 1, borderColor: colors.hairline },
   ghost: { backgroundColor: 'transparent' },
   btnText: { fontFamily: fonts.sansSemi, fontSize: 16 },
   iconBtn: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
@@ -235,8 +314,8 @@ const s = StyleSheet.create({
     paddingHorizontal: 18,
     borderRadius: radius.pill,
     borderWidth: 1,
-    borderColor: colors.hairline,
-    backgroundColor: colors.white,
+    borderColor: 'rgba(11,11,15,0.08)',
+    backgroundColor: 'rgba(255,255,255,0.75)',
     alignItems: 'center',
     justifyContent: 'center',
     flexDirection: 'row',

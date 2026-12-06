@@ -17,16 +17,21 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { dayKey } from '@/lib/date';
 import { ACTION, configureNotifications, snooze, supported, syncNotifications } from '@/lib/notifications';
+import { useAuth } from '@/store/useAuth';
 import { useStore } from '@/store/useStore';
 import { colors } from '@/theme';
 
 SplashScreen.preventAutoHideAsync();
 
-/** On web, present the app as a phone-width column so layouts never overflow. */
-const webFrame =
-  Platform.OS === 'web'
-    ? ({ flex: 1, width: '100%', maxWidth: 440, alignSelf: 'center', overflow: 'hidden', backgroundColor: colors.bg } as const)
-    : { flex: 1 };
+// Web: the app draws its own show-password control, so hide the browser's.
+if (Platform.OS === 'web' && typeof document !== 'undefined') {
+  const style = document.createElement('style');
+  style.textContent = 'input::-ms-reveal,input::-ms-clear{display:none}';
+  document.head.appendChild(style);
+}
+
+/** Full-bleed on every platform; screens cap their own content width (see MAX_W). */
+const frame = Platform.OS === 'web' ? ({ flex: 1, overflow: 'hidden', backgroundColor: colors.bg } as const) : { flex: 1 };
 
 export default function RootLayout() {
   const [fontsLoaded] = useFonts({
@@ -37,9 +42,16 @@ export default function RootLayout() {
     InstrumentSans_500Medium_Italic,
     InstrumentSans_600SemiBold_Italic,
   });
+  const authReady = useAuth((s) => s.ready);
+  const user = useAuth((s) => s.user);
   const hydrated = useStore((s) => s.hydrated);
   const onboarded = useStore((s) => s.settings.onboarded);
-  const ready = fontsLoaded && hydrated;
+  const ready = fontsLoaded && authReady && hydrated;
+  const inApp = !!user && onboarded;
+
+  useEffect(() => {
+    useAuth.getState().restore();
+  }, []);
 
   useEffect(() => {
     if (ready) SplashScreen.hideAsync();
@@ -51,17 +63,17 @@ export default function RootLayout() {
   if (!ready) return null;
 
   return (
-    <GestureHandlerRootView style={webFrame}>
+    <GestureHandlerRootView style={frame}>
       <SafeAreaProvider>
         <StatusBar style="dark" />
         <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.bg } }}>
-          <Stack.Protected guard={onboarded}>
+          <Stack.Protected guard={inApp}>
             <Stack.Screen name="(tabs)" />
             <Stack.Screen name="spin" options={{ presentation: 'fullScreenModal', animation: 'fade' }} />
             <Stack.Screen name="focus" options={{ presentation: 'fullScreenModal', animation: 'fade' }} />
             <Stack.Screen name="review" options={{ presentation: 'modal' }} />
           </Stack.Protected>
-          <Stack.Protected guard={!onboarded}>
+          <Stack.Protected guard={!inApp}>
             <Stack.Screen name="onboarding" />
           </Stack.Protected>
         </Stack>
@@ -80,6 +92,7 @@ function useNotificationSync(ready: boolean) {
       clearTimeout(timer);
       timer = setTimeout(() => {
         const s = useStore.getState();
+        if (!useAuth.getState().user) return;
         syncNotifications(s.settings, s.days[dayKey()], s.tasks).catch(() => {});
       }, 400);
     };

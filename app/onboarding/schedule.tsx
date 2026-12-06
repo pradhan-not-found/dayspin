@@ -35,7 +35,7 @@ export default function OnboardingSchedule() {
           </View>
         }
       >
-        <StepBar step={3} />
+        <StepBar step={4} total={4} />
         <View style={{ flex: 1, justifyContent: 'center' }}>
           <View style={s.bell}>
             <BellRing size={32} color={colors.accent} strokeWidth={1.75} />
@@ -67,7 +67,7 @@ export default function OnboardingSchedule() {
       edges={['top', 'bottom']}
       footer={<Button title="Continue" onPress={() => (supported ? setAsking(true) : finish(false))} />}
     >
-      <StepBar step={3} />
+      <StepBar step={4} total={4} />
       <Gap h={32} />
       <Headline>{'When should we\n*check in*?'}</Headline>
       <Gap h={8} />

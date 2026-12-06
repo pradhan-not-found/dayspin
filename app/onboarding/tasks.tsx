@@ -34,7 +34,7 @@ export default function OnboardingTasks() {
         </View>
       }
     >
-      <StepBar step={2} />
+      <StepBar step={3} total={4} />
       <Gap h={32} />
       <Headline>{'What are you\nworking *toward*?'}</Headline>
       <Gap h={8} />

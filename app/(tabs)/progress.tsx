@@ -1,9 +1,11 @@
-import { Flame, Repeat, Sun, Trophy } from 'lucide-react-native';
+import { router } from 'expo-router';
+import { Flame, LogOut, Repeat, Sun, Trophy } from 'lucide-react-native';
 import { StyleSheet, Switch, Text, TextInput, View } from 'react-native';
 import { TimeField } from '@/components/Pickers';
-import { Card, Gap, Headline, Screen, SectionLabel, T } from '@/components/ui';
+import { Button, Card, Gap, Headline, Screen, SectionLabel, T } from '@/components/ui';
 import { requestPermission, supported } from '@/lib/notifications';
 import { bestStreak, bestTimeOfDay, categoryRates, currentStreak, lastSevenDays, mostSkipped, type DotState } from '@/lib/stats';
+import { useAuth } from '@/store/useAuth';
 import { useStore } from '@/store/useStore';
 import { categories, colors, fonts, radius } from '@/theme';
 
@@ -24,9 +26,11 @@ export default function Progress() {
   const rates = categoryRates(days, tasks);
   const skipped = mostSkipped(days, tasks);
   const best = bestTimeOfDay(days);
+  const user = useAuth((s) => s.user);
+  const logOut = useAuth((s) => s.logOut);
 
   return (
-    <Screen>
+    <Screen tabs>
       <Headline>{'Your *progress*'}</Headline>
       <Gap h={24} />
 
@@ -131,6 +135,22 @@ export default function Progress() {
           </View>
         </>
       ) : null}
+      <Gap h={32} />
+      <SectionLabel>Account</SectionLabel>
+      <Card style={{ gap: 4 }}>
+        <T v="bodyMedium">{user?.name}</T>
+        <T v="label">{user?.email}</T>
+      </Card>
+      <Gap h={12} />
+      <Button
+        title="Log out"
+        icon={LogOut}
+        variant="secondary"
+        onPress={async () => {
+          await logOut();
+          router.replace('/onboarding');
+        }}
+      />
     </Screen>
   );
 }

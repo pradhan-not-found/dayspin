@@ -2,6 +2,7 @@ import { router } from 'expo-router';
 import { useWindowDimensions, View } from 'react-native';
 import { StepBar } from '@/components/StepBar';
 import { Button, Gap, Headline, Screen, T } from '@/components/ui';
+import { useAuth } from '@/store/useAuth';
 import { Wheel, type WheelSegment } from '@/components/Wheel';
 
 const DEMO: WheelSegment[] = [
@@ -14,16 +15,31 @@ const DEMO: WheelSegment[] = [
 ];
 
 export default function Welcome() {
-  const { width } = useWindowDimensions();
+  const { width, height } = useWindowDimensions();
+  const signedIn = useAuth((s) => !!s.user);
   return (
     <Screen
       scroll={false}
       edges={['top', 'bottom']}
-      footer={<Button title="Get started" onPress={() => router.push('/onboarding/tasks')} />}
+      footer={
+        <View style={{ gap: 4 }}>
+          <Button
+            title="Get started"
+            onPress={() => router.push(signedIn ? '/onboarding/tasks' : { pathname: '/onboarding/account', params: { mode: 'signup' } })}
+          />
+          {!signedIn ? (
+            <Button
+              title="I already have an account"
+              variant="ghost"
+              onPress={() => router.push({ pathname: '/onboarding/account', params: { mode: 'login' } })}
+            />
+          ) : null}
+        </View>
+      }
     >
-      <StepBar step={1} />
+      <StepBar step={1} total={4} />
       <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-        <Wheel segments={DEMO} size={Math.min(width * 0.72, 340)} still hubLabel="" />
+        <Wheel segments={DEMO} size={Math.min(width * 0.72, height * 0.38, 360)} still hubLabel="" />
       </View>
       <Headline size="displayXL">{'Stop deciding.\nStart *doing*.'}</Headline>
       <Gap h={12} />

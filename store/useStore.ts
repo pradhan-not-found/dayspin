@@ -115,13 +115,33 @@ export const useStore = create<State & Actions>()(
       };
     },
     {
-      name: 'dayspin/v1',
+      // Each account's data lives under its own key; see switchUserData.
+      name: 'dayspin/v1/_signedout',
       storage: createJSONStorage(() => AsyncStorage),
       partialize: ({ tasks, days, settings }) => ({ tasks, days, settings }),
-      onRehydrateStorage: () => () => useStore.setState({ hydrated: true }),
+      skipHydration: true,
     },
   ),
 );
+
+const keyFor = (userId: string | null) => `dayspin/v1/${userId ?? '_signedout'}`;
+
+/**
+ * Points the store at one account's saved data (or a blank signed-out state).
+ * Switches the storage key first so the previous user's data is never overwritten.
+ */
+export async function switchUserData(userId: string | null, name?: string) {
+  const key = keyFor(userId);
+  useStore.persist.setOptions({ name: key });
+  const saved = userId ? await AsyncStorage.getItem(key) : null;
+  if (saved) {
+    await useStore.persist.rehydrate();
+  } else {
+    useStore.setState({ tasks: [], days: {}, settings: { ...defaultSettings, name: name ?? '' }, pendingCheckIn: null });
+  }
+  if (name && !useStore.getState().settings.name) useStore.getState().setSettings({ name });
+  useStore.setState({ hydrated: true });
+}
 
 export const useToday = () => useStore((s) => s.days[dayKey()]);
 export const useTask = (id?: string) => useStore((s) => s.tasks.find((t) => t.id === id));

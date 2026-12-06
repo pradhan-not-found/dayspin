@@ -42,7 +42,7 @@ export default function Home() {
   const ready = energy && free && mood && openTasks.length > 0;
 
   return (
-    <Screen>
+    <Screen tabs>
       <View style={s.top}>
         <T v="label">{longDate()}</T>
         {streak > 0 ? (

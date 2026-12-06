@@ -24,7 +24,7 @@ export default function Tasks() {
   };
 
   return (
-    <Screen>
+    <Screen tabs>
       <View style={s.head}>
         <Headline>{'Your *tasks*'}</Headline>
         <IconButton icon={Plus} label="Add task" onPress={() => edit(null)} color={colors.accent} />
