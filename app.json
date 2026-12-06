@@ -46,6 +46,9 @@
     "scheme": "dayspin",
     "experiments": {
       "typedRoutes": true
+    },
+    "runtimeVersion": {
+      "policy": "appVersion"
     }
   }
 }

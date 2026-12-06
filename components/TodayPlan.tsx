@@ -6,7 +6,7 @@ import { formatMinutes, minutesNow } from '@/lib/date';
 import type { DayRecord, Task } from '@/lib/types';
 import { useStore } from '@/store/useStore';
 import { categories, colors, fonts, radius, softShadow } from '@/theme';
-import { Bloom } from './Aura';
+import { AppLogo } from './Aura';
 import { Timeline } from './Timeline';
 import { Button, Card, CategoryTag, Eyebrow, Gap, SectionLabel, T } from './ui';
 
@@ -49,8 +49,8 @@ export function TodayPlan({ day, tasks }: { day: DayRecord; tasks: Task[] }) {
 
       <Animated.View entering={FadeInDown.duration(500)} style={[softShadow, { borderRadius: 32 }]}>
         <View style={s.result}>
-          {/* The aura bloom as a small badge; the title keeps clear of it */}
-          <Bloom size={44} style={s.bloom} />
+          {/* The app icon as a badge; the title keeps clear of it */}
+          <AppLogo size={46} style={s.bloom} />
           <Eyebrow>Today's main task</Eyebrow>
           <Gap h={18} />
           <Text style={[s.title, mainDone && { opacity: 0.55, textDecorationLine: 'line-through' }]}>{main.title}</Text>

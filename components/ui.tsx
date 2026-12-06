@@ -25,7 +25,7 @@ import { Backdrop } from './Backdrop';
 /** Content never stretches wider than this on tablets and desktop web. */
 export const MAX_W = 620;
 /** Space reserved under scroll content for the floating glass tab bar. */
-export const TAB_SPACE = 104;
+export const TAB_SPACE = 112;
 
 /* ---------- Text ---------- */
 
@@ -170,11 +170,10 @@ export function Panel({ children, style, glow = { x: 0.5, y: 0.25 } }: {
   );
 }
 
-/** Small pill label with a dot, like the landing page eyebrow. */
+/** Small pill label, like the landing page eyebrow. */
 export function Eyebrow({ children, dark }: { children: ReactNode; dark?: boolean }) {
   return (
     <View style={[s.eyebrow, dark && s.eyebrowDark]}>
-      <View style={[s.eyebrowDot, dark && { backgroundColor: colors.white }]} />
       <Text style={[s.eyebrowText, dark && { color: 'rgba(255,255,255,0.7)' }]}>{children}</Text>
     </View>
   );

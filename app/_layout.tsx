@@ -12,6 +12,7 @@ import { router, Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
+import { checkAndDownload } from '@/lib/updates';
 import { Platform } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
@@ -51,6 +52,8 @@ export default function RootLayout() {
 
   useEffect(() => {
     useAuth.getState().restore();
+    // Fetch any new release in the background; it applies on restart or from Settings.
+    checkAndDownload();
   }, []);
 
   useEffect(() => {
